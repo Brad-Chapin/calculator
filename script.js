@@ -13,9 +13,25 @@ mainContainer.addEventListener("click", (event) => {
     } 
     
     let button = event.target; 
-    let value = button.textContent; 
+    let value = button.textContent;
 
-    if (value == "backspace"){
+    if (value === "."){
+        if (currentValue.includes(".")){
+            return
+        }
+
+        if (currentValue === "" || input.value === "0"){
+            input.value = input.value === "0" ? "0." : input.value + "0."
+            currentValue = "0.";
+        }
+        else {
+            input.value += value;
+            currentValue += value;
+        }
+        return;
+    }
+
+    if (value === "backspace"){
         if (input.value === "0" || currentValue === "") {
             return
         }
@@ -59,7 +75,6 @@ mainContainer.addEventListener("click", (event) => {
         return; 
     } 
 
-    // 2. Handle Operator Buttons (+, -, *, /)
     if (value === "+" || value === "-" || value === "*" || value === "/") { 
         if (firstNum !== "" && operator !== "" && currentValue !== "") {
             secondNum = currentValue;
