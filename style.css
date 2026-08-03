@@ -1,0 +1,27 @@
+#main-container {
+  display: flex;
+  flex-direction: column;
+  gap:5px;             
+  max-width: 500px;      
+  margin: 0 auto;
+}
+
+.button-row,
+#input-container {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.button-row button {
+  flex: 1;
+  padding: 12px;
+  cursor: pointer;
+}
+
+#input-container .input {
+  flex: 1;
+  padding: 12px;
+  cursor: pointer;
+}
+

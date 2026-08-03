@@ -3,29 +3,29 @@ let secondNum;
 let operator;
 
 const add = function(firstNum, secondNum){
-    return firstNum + secondNum;
+    return (firstNum + secondNum).toFixed(5);
 };
 
 const subtract = function(firstNum, secondNum){
-    return firstNum - secondNum;
+    return (firstNum - secondNum).toFixed(5);
 };
 
 const multi = function(firstNum, secondNum){
-    return firstNum * secondNum;
+    return (firstNum * secondNum).toFixed(5);
 };
 
 const divide = function(firstNum, secondNum){
     if (secondNum === 0) {
         return "Cannot divide by 0";
     }
-    return firstNum / secondNum;
+    return (firstNum / secondNum).toFixed(5);
 };
 
 const operate = function(firstNum, secondNum, operator){
     const num1 = parseFloat(firstNum);
     const num2 = parseFloat(secondNum);
     if (isNaN(num1) || isNaN(num2)) {
-        return "Invalid input";
+        return
     }
 
     switch (operator) {
@@ -42,6 +42,6 @@ const operate = function(firstNum, secondNum, operator){
             return divide(num1, num2);
         
         default:
-            return "not a valid operator"
+            return
     }
 }
