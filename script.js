@@ -15,7 +15,29 @@ mainContainer.addEventListener("click", (event) => {
     let button = event.target; 
     let value = button.textContent; 
 
-    // 1. Handle Equals Button
+    if (value == "backspace"){
+        if (input.value === "0" || currentValue === "") {
+            return
+        }
+        currentValue = currentValue.slice(0,-1);
+        input.value = input.value.slice(0,-1);
+
+        if (input.value === "" || currentValue === "") {
+            input.value = "0";
+            currentValue = "";
+    }
+        return;
+    }
+
+    if (value === "clear") {
+        currentValue = "";
+        firstNum = "";
+        secondNum = "";
+        operator = "";
+        isFinal = false;
+        input.value = "0";
+        return;
+    }
     if (value === "=") { 
         if (!operator || currentValue === "") { 
             return; 
@@ -39,8 +61,6 @@ mainContainer.addEventListener("click", (event) => {
 
     // 2. Handle Operator Buttons (+, -, *, /)
     if (value === "+" || value === "-" || value === "*" || value === "/") { 
-        // CRITICAL CHAINING CHECK: If a first number AND operator already exist,
-        // calculate that pair immediately before switching to the new operator!
         if (firstNum !== "" && operator !== "" && currentValue !== "") {
             secondNum = currentValue;
             let result = operate(firstNum, secondNum, operator);
@@ -53,18 +73,16 @@ mainContainer.addEventListener("click", (event) => {
                 firstNum = "";
             }
         } else {
-            // First time pressing an operator in this sequence
             firstNum = currentValue; 
         }
 
         operator = value; 
         currentValue = ""; 
-        input.value += ` ${value} `; // Visually append the new operator to the screen
+        input.value += ` ${value} `;
         isFinal = false; 
         return; 
     } 
 
-    // 3. Handle Number Buttons
     if (input.value === "0" || isFinal) { 
         input.value = value; 
         currentValue = value; 
@@ -74,52 +92,6 @@ mainContainer.addEventListener("click", (event) => {
         currentValue += value; 
     } 
 });
-// mainContainer.addEventListener("click", (event) =>{
-//     if (!event.target.matches("button")){
-//         return;
-//     }
-    
-//     let button = event.target;
-//     let value = button.textContent;
-
-//     if (value === "=") {
-//         if (!operator || currentValue === "") {
-//             return;
-//         }
-//         secondNum = currentValue;
-//         let result = operate(firstNum, secondNum, operator);
-//         if (result !== undefined) {
-//             input.value = result;
-//             currentValue = result;
-//             isFinal = true;
-//         }
-//         else {
-//             input.value = "Error";
-//             currentValue = "";
-//         }
-//         firstNum = "";
-//         secondNum = "";
-//         operator = "";
-//         return; 
-//     }
-//     if (value === "+" || value === "-" || value === "*" || value === "/") {
-//         operator = value;
-//         firstNum = currentValue; 
-//         currentValue = "";
-//         input.value += ` ${value} `;
-//         return; 
-//     }
-
-//     if (input.value === "0"|| isFinal) {
-//         input.value = value;
-//         currentValue = value;
-//         isFinal = false;
-//     }
-//     else {
-//         input.value += value;
-//         currentValue += value;
-//     }
-// })
 
 const add = function(firstNum, secondNum){
     return (firstNum + secondNum).toFixed(5);
