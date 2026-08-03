@@ -1,0 +1,11 @@
+create a calculator that accepts user input and performs basic calculations
+    create a function for each basic operation
+        define variable to store user input
+        validate user input
+        parse user input into valid math
+    
+    create html structure to display the numbers and functions, as well as a 
+    ...display port for the input numbers and the result of the calculations
+    
+    
+    create css styling to display the html in a sensible arrangement
