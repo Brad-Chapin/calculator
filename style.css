@@ -13,6 +13,10 @@
   gap: 5px;
 }
 
+#input {
+    min-width: 490px;
+}
+
 .button-row button {
   flex: 1;
   padding: 12px;
