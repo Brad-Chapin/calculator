@@ -6,6 +6,10 @@ create a calculator that accepts user input and performs basic calculations
     
     create html structure to display the numbers and functions, as well as a 
     ...display port for the input numbers and the result of the calculations
-    
+        create main container with rows of buttons and an input field assign
+        ...classes and id's as appropriate
     
     create css styling to display the html in a sensible arrangement
+        use flexbox to formulate neat rows with appropriate spacing
+
+    add js logic to correctly identify and select the various buttons
