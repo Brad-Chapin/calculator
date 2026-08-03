@@ -15,26 +15,31 @@ const multi = function(firstNum, secondNum){
 };
 
 const divide = function(firstNum, secondNum){
+    if (secondNum === 0) {
+        return "Cannot divide by 0";
+    }
     return firstNum / secondNum;
 };
 
 const operate = function(firstNum, secondNum, operator){
+    const num1 = parseFloat(firstNum);
+    const num2 = parseFloat(secondNum);
+    if (isNaN(num1) || isNaN(num2)) {
+        return "Invalid input";
+    }
+
     switch (operator) {
         case "+":
-            return add(firstNum,secondNum);
-            break;
+            return add(num1, num2);
         
         case "-":
-            return subtract(firstNum, secondNum);
-            break;
+            return subtract(num1, num2);
 
         case "*":
-           return multi(firstNum, secondNum);
-            break;
+           return multi(num1, num2);
 
         case "/":
-            return divide(firstNum, secondNum);
-            break;
+            return divide(num1, num2);
         
         default:
             return "not a valid operator"
