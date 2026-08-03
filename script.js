@@ -1,3 +1,15 @@
+const mainContainer = document.querySelector("#main-container");
+
+mainContainer.addEventListener("click", (event) =>{
+    if (!event.target.matches("button")){
+        return
+    }
+    
+    let button = event.target;
+    let value = button.textContent;
+    console.log(`You clicked: ${value}`);
+})
+
 let firstNum;
 let secondNum;
 let operator;
@@ -45,3 +57,4 @@ const operate = function(firstNum, secondNum, operator){
             return
     }
 }
+
